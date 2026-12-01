@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const got = await load(params);
   if (!got) return { title: "Wrapped not found" };
   const title = `${got.w.person.display_name}'s Wanana Wrapped, ${got.period.label}`;
-  const description = `${plural(got.w.scores, "score")} given. See their top picks and how their taste compares with fans at home and abroad.`;
+  const description = `${plural(got.w.scores, "score")} given. See their top picks and how their taste compares with fans in Africa and the diaspora.`;
   return { title, description, openGraph: { title, description, url: `/wrapped/${got.w.person.handle}/${got.period.key}` } };
 }
 
@@ -132,7 +132,7 @@ export default async function WrappedPage({ params }: Props) {
 
           <Section title="Taste check">
             <div className="grid gap-3 sm:grid-cols-2">
-              <Agree label="Agreement with fans at home" pct={w.agree_home} tone="bg-emerald-bright" />
+              <Agree label="Agreement with fans in Africa" pct={w.agree_home} tone="bg-emerald-bright" />
               <Agree label="Agreement with the diaspora" pct={w.agree_diaspora} tone="bg-orange" />
             </div>
             <p className="mt-3 text-xs text-mist">How close {own ? "your" : "their"} scores sit to the average score other fans gave the same songs and releases.</p>

@@ -1,10 +1,10 @@
-export const CHARTS = ["fan", "nigeria", "diaspora", "rising"] as const;
+export const CHARTS = ["fan", "africa", "diaspora", "rising"] as const;
 export type ChartName = (typeof CHARTS)[number];
 
 export const CHART_INFO: Record<ChartName, { title: string; short: string; about: string }> = {
   fan: { title: "Fan Chart", short: "Fan", about: "Every fan's scores, wherever they are. Ranked by Fan Pulse and how much fans are rating and talking about each song this month." },
-  nigeria: { title: "Nigeria Chart", short: "Nigeria", about: "The same ranking, counting only fans in Nigeria." },
-  diaspora: { title: "Diaspora Chart", short: "Diaspora", about: "The same ranking, counting only fans living outside Nigeria." },
+  africa: { title: "Africa Chart", short: "Africa", about: "The same ranking, counting only fans living in Africa." },
+  diaspora: { title: "Diaspora Chart", short: "Diaspora", about: "The same ranking, counting only fans living outside Africa." },
   rising: { title: "Rising", short: "Rising", about: "Songs gaining fan scores fastest this week compared with last week." },
 };
 
@@ -41,10 +41,10 @@ export function pulseWord(pulse: number | null) {
 /** Fewer than this many ratings and the pulse is shown as early. */
 export const SETTLED_AT = 10;
 
-/** Home versus diaspora gap, described the way a fan would say it. */
+/** Africa versus diaspora gap, described the way a fan would say it. */
 export function splitText(home: number | null, diaspora: number | null) {
   if (home === null || diaspora === null) return null;
   const gap = home - diaspora;
-  if (Math.abs(gap) < 3) return "Fans at home and abroad agree on this one.";
-  return gap > 0 ? `Landing ${gap} points stronger at home than abroad.` : `Landing ${-gap} points stronger abroad than at home.`;
+  if (Math.abs(gap) < 3) return "Fans in Africa and the diaspora agree on this one.";
+  return gap > 0 ? `Landing ${gap} points stronger in Africa than in the diaspora.` : `Landing ${-gap} points stronger in the diaspora than in Africa.`;
 }

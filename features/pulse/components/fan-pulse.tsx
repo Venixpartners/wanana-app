@@ -10,7 +10,7 @@ function Side({ label, row }: { label: string; row: PulseRow | null }) {
         <span className="tabular-nums">{row ? row.pulse : "No scores"}</span>
       </div>
       <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-line" aria-hidden="true">
-        {row && <div className={`h-full rounded-full ${label === "Home" ? "bg-emerald-bright" : "bg-orange"}`} style={{ width: `${row.pulse}%` }} />}
+        {row && <div className={`h-full rounded-full ${label === "Africa" ? "bg-emerald-bright" : "bg-orange"}`} style={{ width: `${row.pulse}%` }} />}
       </div>
       {row && <p className="mt-1 text-xs text-mist">{plural(row.ratings, "fan")}</p>}
     </div>
@@ -44,7 +44,7 @@ export function FanPulse({ pulse, what }: { pulse: Pulse; what: string }) {
       </p>
 
       <div className="mt-5 grid gap-4">
-        <Side label="Home" row={pulse.home} />
+        <Side label="Africa" row={pulse.home} />
         <Side label="Diaspora" row={pulse.diaspora} />
       </div>
       {split && <p className="mt-4 text-sm">{split}</p>}

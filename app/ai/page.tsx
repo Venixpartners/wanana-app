@@ -18,7 +18,7 @@ type Props = { searchParams: Promise<{ q?: string; h?: string }> };
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const q = questionSchema.safeParse((await searchParams).q ?? "");
   const title = q.success ? `Ask Wanana: ${q.data}` : "Ask Wanana";
-  const description = "Ask anything about African music on Wanana. Answers come from what fans at home and in the diaspora actually score and say.";
+  const description = "Ask anything about African music on Wanana. Answers come from what fans across Africa and the diaspora actually score and say.";
   return { title, description, openGraph: { title, description, url: "/ai" } };
 }
 

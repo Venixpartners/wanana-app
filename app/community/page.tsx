@@ -4,7 +4,7 @@ import { PageShell, PageTitle } from "@/components/page-shell";
 import { listDiscussions } from "@/features/discussions/queries";
 import { DiscussionList } from "@/features/discussions/components/discussion-list";
 
-export const metadata: Metadata = { title: "Community", description: "Discussions about African music, from fans at home and in the diaspora." };
+export const metadata: Metadata = { title: "Community", description: "Discussions about African music, from fans across Africa and the diaspora." };
 
 export default async function CommunityPage({ searchParams }: { searchParams: Promise<{ sort?: string }> }) {
   const sort = (await searchParams).sort === "new" ? "new" : "active";

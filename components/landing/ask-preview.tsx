@@ -8,7 +8,7 @@ export function AskPreview() {
         </p>
         <div className="max-w-[92%] rounded-2xl rounded-bl-md bg-midnight px-4 py-3 text-[15px] leading-relaxed">
           <p>
-            Three this week. Owambe Season has the widest gap: 8.9 from diaspora fans against 7.8 at home, mostly from listeners in London and
+            Three this week. Owambe Season has the widest gap: 8.9 from diaspora fans against 7.8 in Africa, mostly from listeners in London and
             Houston.
           </p>
           <p className="mt-3 text-sm text-mist">Based on 1,204 fan ratings and 86 reviews.</p>

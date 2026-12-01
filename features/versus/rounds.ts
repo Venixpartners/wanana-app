@@ -41,6 +41,6 @@ export function splitLine(names: [string, string], home: [number, number], diasp
   const homePick = home[0] === home[1] ? null : home[0] > home[1] ? 0 : 1;
   const awayPick = diaspora[0] === diaspora[1] ? null : diaspora[0] > diaspora[1] ? 0 : 1;
   if (homePick === null || awayPick === null) return null;
-  if (homePick === awayPick) return `Home and diaspora fans both back ${names[homePick]}.`;
-  return `Home fans back ${names[homePick]}, the diaspora backs ${names[awayPick]}.`;
+  if (homePick === awayPick) return `Fans in Africa and the diaspora both back ${names[homePick]}.`;
+  return `Fans in Africa back ${names[homePick]}, the diaspora backs ${names[awayPick]}.`;
 }

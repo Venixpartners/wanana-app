@@ -46,7 +46,7 @@ export default async function Embed({ params }: Props) {
           </div>
         </div>
         <div className="mt-3 flex gap-4">
-          <Bar label="Home" value={s.home} tone="bg-emerald-bright" />
+          <Bar label="Africa" value={s.home} tone="bg-emerald-bright" />
           <Bar label="Diaspora" value={s.diaspora} tone="bg-orange" />
         </div>
         <div className="mt-3 flex items-center justify-between text-xs">

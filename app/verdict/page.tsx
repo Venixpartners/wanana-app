@@ -4,7 +4,7 @@ import { VerdictPage } from "@/features/verdict/components/verdict-page";
 
 export const metadata: Metadata = {
   title: "Fan Verdict",
-  description: "Every week's new releases, ranked by what fans at home and in the diaspora scored them.",
+  description: "Every week's new releases, ranked by what fans across Africa and the diaspora scored them.",
   openGraph: { title: "The Fan Verdict on Wanana", description: "Every week's new releases, ranked by what fans scored them.", url: "/verdict" },
 };
 

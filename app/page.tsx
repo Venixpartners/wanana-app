@@ -11,7 +11,7 @@ const GENRES = ["Afrobeats", "Amapiano", "Afro fusion", "Alté", "Street pop", "
 
 const AUDIENCES = [
   { name: "Fans", body: "Rate every release, argue it out in the threads and build a record of your taste that other fans can see." },
-  { name: "Artists", body: "See how fans really feel about your music, at home and abroad, not just how many times it was played." },
+  { name: "Artists", body: "See how fans really feel about your music, in Africa and across the diaspora, not just how many times it was played." },
   { name: "Industry", body: "Labels, managers, journalists, promoters and brands get the signal behind the streams, city by city." },
 ];
 
@@ -54,7 +54,7 @@ export default function Home() {
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Charts ranked by the people who listen</h2>
             <p className="mt-4 text-lg leading-relaxed text-mist">
-              Every rating counts toward a song's Fan Pulse. Wanana Charts rank what fans actually think, with separate charts for Nigeria, the
+              Every rating counts toward a song's Fan Pulse. Wanana Charts rank what fans actually think, with separate charts for Africa, the
               diaspora and the songs rising fastest. Ask Wanana explains what's moving and why, using those same ratings.
             </p>
           </div>

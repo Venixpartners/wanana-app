@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { PageShell, PageTitle } from "@/components/page-shell";
 import { CHARTS, CHART_INFO, isChart } from "@/features/pulse/charts";
 import { getChart } from "@/features/pulse/queries";
@@ -21,6 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ChartPage({ params }: Props) {
   const { chart } = await params;
+  // The Nigeria chart became the Africa chart on 1 December 2026.
+  if (chart === "nigeria") permanentRedirect("/charts/africa");
   if (!isChart(chart)) notFound();
   const info = CHART_INFO[chart];
   const entries = await getChart(chart, 50);

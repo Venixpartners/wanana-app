@@ -64,7 +64,7 @@ export async function buildContext(question: string): Promise<{ sources: Source[
   }
 
   // The state of Wanana right now.
-  const charts: ChartName[] = ["fan", "nigeria", "diaspora", "rising"];
+  const charts: ChartName[] = ["fan", "africa", "diaspora", "rising"];
   const [entries, friday] = await Promise.all([Promise.all(charts.map((c) => getChart(c, c === "rising" ? 5 : 10))), lastVerdictFriday()]);
   charts.forEach((c, i) => {
     const list = entries[i];

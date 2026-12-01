@@ -106,7 +106,7 @@ function Body({ d, story }: { d: CardData; story: boolean }) {
 
       {d.split && (
         <div style={{ ...keep, display: "flex", gap: 36 * s, marginTop: 28 * s }}>
-          <Bar label="Home" value={d.split.home} color={C.bright} scale={s} />
+          <Bar label="Africa" value={d.split.home} color={C.bright} scale={s} />
           <Bar label="Diaspora" value={d.split.diaspora} color={C.orange} scale={s} />
         </div>
       )}
@@ -193,7 +193,7 @@ export async function renderBadge(d: BadgeData) {
           </span>
         </div>
         <div style={{ display: "flex", gap: 32 }}>
-          <Bar label="Home" value={d.home} color={C.bright} scale={1} />
+          <Bar label="Africa" value={d.home} color={C.bright} scale={1} />
           <Bar label="Diaspora" value={d.diaspora} color={C.orange} scale={1} />
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>

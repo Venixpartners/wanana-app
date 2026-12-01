@@ -4,7 +4,7 @@ import { channelUrl, isShareCode, newShareCode, shareKindOf, storyCardPath, trac
 
 describe("chart helpers", () => {
   test("knows the four charts", () => {
-    expect(["fan", "nigeria", "diaspora", "rising"].every(isChart)).toBe(true);
+    expect(["fan", "africa", "diaspora", "rising"].every(isChart)).toBe(true);
     expect(isChart("global")).toBe(false);
   });
   test("movement against this week's snapshot", () => {
@@ -23,8 +23,8 @@ describe("chart helpers", () => {
   test("home and diaspora split", () => {
     expect(splitText(null, 80)).toBeNull();
     expect(splitText(80, 81)).toMatch(/agree/);
-    expect(splitText(85, 75)).toBe("Landing 10 points stronger at home than abroad.");
-    expect(splitText(70, 78)).toBe("Landing 8 points stronger abroad than at home.");
+    expect(splitText(85, 75)).toBe("Landing 10 points stronger in Africa than in the diaspora.");
+    expect(splitText(70, 78)).toBe("Landing 8 points stronger in the diaspora than in Africa.");
   });
 });
 

@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title, description: site.description, openGraph: { title, description: site.description, url: `/join/${p.handle}` } };
 }
 
-const POINTS = ["Score songs and albums out of 10", "See how fans at home and in the diaspora differ", "Vote in Versus battles and polls", "Argue it out in the community"];
+const POINTS = ["Score songs and albums out of 10", "See how fans in Africa and the diaspora differ", "Vote in Versus battles and polls", "Argue it out in the community"];
 
 /** Where an invite link lands. The share code on the link credits the friend who sent it. */
 export default async function JoinPage({ params }: Props) {

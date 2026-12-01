@@ -24,8 +24,8 @@ describe("versus rounds", () => {
     expect(timeLeft("2026-11-05T11:00:00Z", now)).toBe("Closed");
   });
   test("home and diaspora line", () => {
-    expect(splitLine(["One", "Two"], [5, 2], [1, 4])).toBe("Home fans back One, the diaspora backs Two.");
-    expect(splitLine(["One", "Two"], [5, 2], [4, 1])).toBe("Home and diaspora fans both back One.");
+    expect(splitLine(["One", "Two"], [5, 2], [1, 4])).toBe("Fans in Africa back One, the diaspora backs Two.");
+    expect(splitLine(["One", "Two"], [5, 2], [4, 1])).toBe("Fans in Africa and the diaspora both back One.");
     expect(splitLine(["One", "Two"], [5, 2], [0, 0])).toBeNull();
     expect(splitLine(["One", "Two"], [2, 2], [1, 3])).toBeNull();
   });

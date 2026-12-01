@@ -10,8 +10,8 @@ import { roundName } from "@/features/versus/rounds";
 
 export const metadata: Metadata = {
   title: "Versus",
-  description: "Two songs, one vote each. Head to head battles and brackets decided by fans at home and in the diaspora.",
-  openGraph: { title: "Versus on Wanana", description: "Two songs, one vote each. Decided by fans at home and in the diaspora.", url: "/versus" },
+  description: "Two songs, one vote each. Head to head battles and brackets decided by fans across Africa and the diaspora.",
+  openGraph: { title: "Versus on Wanana", description: "Two songs, one vote each. Decided by fans across Africa and the diaspora.", url: "/versus" },
 };
 
 export default async function VersusPage() {

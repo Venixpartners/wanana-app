@@ -44,7 +44,7 @@ export function PulseCard() {
       </div>
 
       <div className="mt-5 grid gap-3">
-        <SplitBar label="Home (Nigeria)" score={8.9} tone="bg-emerald-bright" />
+        <SplitBar label="Africa" score={8.9} tone="bg-emerald-bright" />
         <SplitBar label="Diaspora" score={8.1} tone="bg-gold" />
       </div>
 

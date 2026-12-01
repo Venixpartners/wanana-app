@@ -154,7 +154,7 @@ async function versus(key: string): Promise<CardData | null> {
     subtitle: bracket && b.round ? `${bracket.title}, ${roundName(bracket.size, b.round).toLowerCase()}` : undefined,
     // Vote to see: open battles never show the count on a card.
     lines: sides.map((x, i) => ({ label: `${x?.title ?? "Removed"}${x?.artist ? `, ${x.artist}` : ""}`, ...(b.closed ? { value: `${pct[i]}%`, bar: pct[i] } : {}) })),
-    cta: b.closed ? "See how home and diaspora voted on" : "Pick a side on",
+    cta: b.closed ? "See how Africa and the diaspora voted on" : "Pick a side on",
     art: b.a?.art ?? 0,
   };
 }
@@ -181,7 +181,7 @@ async function wrapped(key: string): Promise<CardData | null> {
   if (!handle || !period) return null;
   const w = await getWrapped(handle, period);
   if (!w) return null;
-  const agree = [w.agree_home !== null ? `home fans ${w.agree_home}%` : null, w.agree_diaspora !== null ? `the diaspora ${w.agree_diaspora}%` : null].filter(Boolean);
+  const agree = [w.agree_home !== null ? `fans in Africa ${w.agree_home}%` : null, w.agree_diaspora !== null ? `the diaspora ${w.agree_diaspora}%` : null].filter(Boolean);
   return {
     eyebrow: `Wanana Wrapped · ${period.label}`,
     title: `${w.person.display_name}`,
@@ -202,7 +202,7 @@ async function join(handle: string): Promise<CardData | null> {
     eyebrow: "You're invited",
     title: `${p.display_name} invited you to Wanana`,
     subtitle: site.tagline,
-    lines: [{ label: "Score songs and albums out of 10" }, { label: "See how home and diaspora fans differ" }, { label: "Vote in Versus battles and polls" }],
+    lines: [{ label: "Score songs and albums out of 10" }, { label: "See how fans in Africa and the diaspora differ" }, { label: "Vote in Versus battles and polls" }],
     cta: "Join on",
     art: 0,
   };
