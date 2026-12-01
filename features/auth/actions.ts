@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { requestOrigin } from "@/lib/origin";
+import { HUMAN_CHECK_FAILED, passedHumanCheck } from "@/server/security/turnstile";
 import { emailOnlySchema, googleSignInEnabled, newPasswordSchema, signInSchema, signUpSchema } from "./schema";
 
 export type AuthState = {
@@ -19,6 +20,7 @@ function read(form: FormData, key: string) {
 
 /** Email and password sign in. The same form can ask for an emailed link instead. */
 export async function signInAction(_prev: AuthState, form: FormData): Promise<AuthState> {
+  if (!(await passedHumanCheck(form))) return { status: "error", message: HUMAN_CHECK_FAILED, email: read(form, "email") };
   if (form.get("intent") === "link") return sendLink(read(form, "email"));
 
   const parsed = signInSchema.safeParse({ email: read(form, "email"), password: read(form, "password") });
@@ -56,6 +58,7 @@ async function sendLink(rawEmail: string): Promise<AuthState> {
 }
 
 export async function signUpAction(_prev: AuthState, form: FormData): Promise<AuthState> {
+  if (!(await passedHumanCheck(form))) return { status: "error", message: HUMAN_CHECK_FAILED, email: read(form, "email") };
   const parsed = signUpSchema.safeParse({ email: read(form, "email"), password: read(form, "password") });
   if (!parsed.success) return { status: "error", message: parsed.error.issues[0].message, email: read(form, "email") };
 
@@ -77,6 +80,7 @@ export async function signUpAction(_prev: AuthState, form: FormData): Promise<Au
 }
 
 export async function requestPasswordResetAction(_prev: AuthState, form: FormData): Promise<AuthState> {
+  if (!(await passedHumanCheck(form))) return { status: "error", message: HUMAN_CHECK_FAILED, email: read(form, "email") };
   const parsed = emailOnlySchema.safeParse({ email: read(form, "email") });
   if (!parsed.success) return { status: "error", message: parsed.error.issues[0].message, email: read(form, "email") };
 

@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { createDiscussionAction, type FormState } from "../actions";
+import { HumanCheck } from "@/components/human-check";
 
 export function DiscussionForm({ subject }: { subject?: { kind: string; id: string; name: string } | null }) {
   const [state, action, pending] = useActionState<FormState, FormData>(createDiscussionAction, { status: "idle" });
@@ -39,6 +40,7 @@ export function DiscussionForm({ subject }: { subject?: { kind: string; id: stri
       )}
       <p className="text-xs text-mist">Disagree about the music, not the people. Abuse, hate and pile ons get removed.</p>
       {state.message && <p role="alert" className="text-sm text-orange">{state.message}</p>}
+      <HumanCheck resetKey={state} action="discussion" />
       <button type="submit" disabled={pending} className="btn sm:justify-self-start">
         {pending ? "Posting…" : "Start the discussion"}
       </button>

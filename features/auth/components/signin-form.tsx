@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import { signInAction, type AuthState } from "../actions";
 import { PasswordField } from "./password-field";
 import { FormError, SentNotice } from "./notice";
+import { HumanCheck } from "@/components/human-check";
 
 export function SignInForm() {
   const [state, action, pending] = useActionState<AuthState, FormData>(signInAction, { status: "idle" });
@@ -32,6 +33,7 @@ export function SignInForm() {
         </Link>
       </div>
       <FormError message={state.status === "error" ? state.message : undefined} />
+      <HumanCheck resetKey={state} action="signin" />
       <button type="submit" name="intent" value="password" disabled={pending} className="btn">
         {pending ? "Signing in…" : "Sign in"}
       </button>

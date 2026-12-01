@@ -8,6 +8,7 @@ import { writeError } from "@/features/community/errors";
 import { refreshFrom } from "@/features/community/refresh";
 import { readSubjectField, subjectColumns } from "@/features/community/subjects";
 import { commentSchema, reviewSchema } from "./schema";
+import { HUMAN_CHECK_FAILED, passedHumanCheck } from "@/server/security/turnstile";
 
 export type ReviewState = { status: "idle" | "error" | "saved"; message?: string; fields?: Record<string, string>; nonce?: number };
 
@@ -23,6 +24,7 @@ export async function saveReviewAction(_prev: ReviewState, form: FormData): Prom
   const { supabase, userId } = await member();
   const subject = readSubjectField(form);
   if (!subject) return { status: "error", message: "We couldn't tell what you're reviewing." };
+  if (!(await passedHumanCheck(form))) return { status: "error", message: HUMAN_CHECK_FAILED };
   const parsed = reviewSchema.safeParse({ rating: form.get("rating") ?? "", title: String(form.get("title") ?? ""), body: String(form.get("body") ?? "") });
   if (!parsed.success) return { status: "error", fields: fieldErrors(parsed.error.issues) };
 

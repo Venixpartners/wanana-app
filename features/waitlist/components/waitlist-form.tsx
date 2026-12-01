@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { joinWaitlist, type WaitlistState } from "../actions";
+import { HumanCheck } from "@/components/human-check";
 
 const initial: WaitlistState = { status: "idle" };
 
@@ -49,6 +50,7 @@ export function WaitlistForm({ countrySelect }: { countrySelect: React.ReactNode
           {state.message}
         </p>
       )}
+      <HumanCheck resetKey={state} action="waitlist" />
       <button type="submit" disabled={pending} className="btn w-full">
         {pending ? "Adding you…" : "Join the waitlist"}
       </button>

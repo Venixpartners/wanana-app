@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { saveReviewAction, type ReviewState } from "../actions";
+import { HumanCheck } from "@/components/human-check";
 
 type Existing = { id: string; rating: number; title: string | null; body: string | null } | null;
 
@@ -49,6 +50,7 @@ export function ReviewForm({ subject, existing, back }: { subject: { kind: strin
           {state.message}
         </p>
       )}
+      <HumanCheck resetKey={state} action="review" />
       <button type="submit" disabled={pending} className="btn justify-self-start">
         {pending ? "Saving…" : existing ? "Update" : "Save"}
       </button>

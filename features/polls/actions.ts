@@ -8,6 +8,7 @@ import { writeError } from "@/features/community/errors";
 import { refreshFrom } from "@/features/community/refresh";
 import { readSubjectField, subjectColumns } from "@/features/community/subjects";
 import { closesAt, pollSchema } from "./schema";
+import { HUMAN_CHECK_FAILED, passedHumanCheck } from "@/server/security/turnstile";
 
 export type PollState = { status: "idle" | "error"; message?: string; fields?: Record<string, string> };
 
@@ -20,6 +21,7 @@ async function member() {
 
 export async function createPollAction(_prev: PollState, form: FormData): Promise<PollState> {
   const { supabase } = await member();
+  if (!(await passedHumanCheck(form))) return { status: "error", message: HUMAN_CHECK_FAILED };
   const parsed = pollSchema.safeParse({
     question: String(form.get("question") ?? ""),
     options: form.getAll("option").map(String),

@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { createPollAction, type PollState } from "../actions";
 import { DURATIONS } from "../schema";
+import { HumanCheck } from "@/components/human-check";
 
 export function PollForm({ subject }: { subject?: { kind: string; id: string; name: string } | null }) {
   const [state, action, pending] = useActionState<PollState, FormData>(createPollAction, { status: "idle" });
@@ -59,6 +60,7 @@ export function PollForm({ subject }: { subject?: { kind: string; id: string; na
       </div>
       <p className="text-xs text-mist">Polls are for opinions only. No prizes, bets or stakes of any kind.</p>
       {state.message && <p role="alert" className="text-sm text-orange">{state.message}</p>}
+      <HumanCheck resetKey={state} action="poll" />
       <button type="submit" disabled={pending} className="btn sm:justify-self-start">
         {pending ? "Posting…" : "Post the poll"}
       </button>

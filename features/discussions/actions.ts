@@ -8,6 +8,7 @@ import { writeError } from "@/features/community/errors";
 import { refreshFrom } from "@/features/community/refresh";
 import { readSubjectField, subjectColumns } from "@/features/community/subjects";
 import { discussionSchema, replySchema } from "./schema";
+import { HUMAN_CHECK_FAILED, passedHumanCheck } from "@/server/security/turnstile";
 
 export type FormState = { status: "idle" | "error" | "saved"; message?: string; fields?: Record<string, string>; nonce?: number };
 
@@ -20,6 +21,7 @@ async function member() {
 
 export async function createDiscussionAction(_prev: FormState, form: FormData): Promise<FormState> {
   const { supabase, userId } = await member();
+  if (!(await passedHumanCheck(form))) return { status: "error", message: HUMAN_CHECK_FAILED };
   const parsed = discussionSchema.safeParse({ title: String(form.get("title") ?? ""), body: String(form.get("body") ?? ""), genre: String(form.get("genre") ?? "") });
   if (!parsed.success) return { status: "error", fields: fieldErrors(parsed.error.issues) };
   const subject = readSubjectField(form);

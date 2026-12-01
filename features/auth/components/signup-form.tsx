@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { signUpAction, type AuthState } from "../actions";
 import { PasswordField } from "./password-field";
 import { FormError, SentNotice } from "./notice";
+import { HumanCheck } from "@/components/human-check";
 
 export function SignUpForm() {
   const [state, action, pending] = useActionState<AuthState, FormData>(signUpAction, { status: "idle" });
@@ -26,6 +27,7 @@ export function SignUpForm() {
       </div>
       <PasswordField autoComplete="new-password" hint="At least 8 characters, with a letter and a number." />
       <FormError message={state.status === "error" ? state.message : undefined} />
+      <HumanCheck resetKey={state} action="signup" />
       <button type="submit" disabled={pending} className="btn">
         {pending ? "Creating your account…" : "Create account"}
       </button>

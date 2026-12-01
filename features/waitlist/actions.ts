@@ -2,12 +2,14 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { waitlistSchema } from "./schema";
+import { HUMAN_CHECK_FAILED, passedHumanCheck } from "@/server/security/turnstile";
 
 export type WaitlistState = { status: "idle" | "done" | "error"; message?: string };
 
 export async function joinWaitlist(_prev: WaitlistState, form: FormData): Promise<WaitlistState> {
   // Bots fill the hidden field; people never see it.
   if (String(form.get("company_site") ?? "")) return { status: "done" };
+  if (!(await passedHumanCheck(form))) return { status: "error", message: HUMAN_CHECK_FAILED };
 
   const parsed = waitlistSchema.safeParse({
     email: String(form.get("email") ?? ""),
