@@ -166,7 +166,7 @@ export async function renderCard(d: CardData, size: CardSize = "wide") {
 
 export const FALLBACK_CARD: CardData = {
   eyebrow: "Wanana",
-  title: "The AI Layer for African Music",
+  title: "The Intelligence Layer for African Music",
   subtitle: "Reviews, sentiment, discussions, polls and AI insights.",
   cta: "Join the conversation on",
   art: 0,
