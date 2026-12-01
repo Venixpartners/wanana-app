@@ -1,7 +1,7 @@
 export const site = {
   name: "Wanana",
   company: "Wanana Technologies Limited",
-  tagline: "The Intelligence Layer for African Music",
+  tagline: "The AI Layer for African Music",
   description:
     "Reviews, sentiment, discussions, polls and AI insights. One place to understand what's moving African music culture.",
   audience: "Built for fans, artists, managers, labels, journalists and promoters.",
