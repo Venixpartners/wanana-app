@@ -11,6 +11,7 @@ import { ReleaseGrid } from "@/features/catalogue/components/release-grid";
 import { TrackList } from "@/features/catalogue/components/track-list";
 import { SubjectCommunity } from "@/features/community/components/subject-community";
 import { Section } from "@/features/catalogue/components/section";
+import { countView } from "@/features/analytics/views";
 import { ShareButton } from "@/features/community/components/share-button";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -28,6 +29,7 @@ export default async function ReleasePage({ params }: Props) {
   const data = await getReleasePage((await params).slug);
   if (!data) notFound();
   const { release, artist, tracks, features, more } = data;
+  await countView("release", release.id);
   const artists = new Map([[artist.id, { id: artist.id, slug: artist.slug, name: artist.name }]]);
   const total = tracks.reduce((s, t) => s + (t.duration_seconds ?? 0), 0);
   const facts = [

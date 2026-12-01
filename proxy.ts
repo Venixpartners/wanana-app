@@ -19,7 +19,20 @@ export async function proxy(request: NextRequest) {
       return redirect;
     }
   }
+  await markActive(request, response, supabase, userId);
   return response;
+}
+
+const ACTIVE_COOKIE = "wa_active";
+
+/** Records once a day that a signed in fan used Wanana, for daily and monthly active counts. */
+async function markActive(request: NextRequest, response: NextResponse, supabase: Awaited<ReturnType<typeof refreshSession>>["supabase"], userId: string | null) {
+  if (!userId || request.method !== "GET") return;
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos" }).format(new Date());
+  if (request.cookies.get(ACTIVE_COOKIE)?.value === `${userId.slice(0, 8)}.${today}`) return;
+  const { error } = await supabase.rpc("touch_active");
+  if (error) return;
+  response.cookies.set(ACTIVE_COOKIE, `${userId.slice(0, 8)}.${today}`, { httpOnly: true, sameSite: "lax", secure: true, path: "/", maxAge: 60 * 60 * 26 });
 }
 
 export const config = {

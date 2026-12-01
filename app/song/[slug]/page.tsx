@@ -12,6 +12,7 @@ import { TrackList } from "@/features/catalogue/components/track-list";
 import { SubjectCommunity } from "@/features/community/components/subject-community";
 import { Section } from "@/features/catalogue/components/section";
 import { ShareButton } from "@/features/community/components/share-button";
+import { countView } from "@/features/analytics/views";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,6 +29,7 @@ export default async function SongPage({ params }: Props) {
   const data = await getTrackPage((await params).slug);
   if (!data) notFound();
   const { track, artist, release, featured, more } = data;
+  await countView("track", track.id);
   const main = { id: artist.id, slug: artist.slug, name: artist.name };
   const date = track.release_date ?? release?.release_date ?? null;
   const facts = [formatReleaseDate(date), formatDuration(track.duration_seconds)].filter(Boolean);

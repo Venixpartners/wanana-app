@@ -16,6 +16,9 @@ export function SiteFooter() {
           ))}
         </nav>
         <nav aria-label="Policies" className="flex gap-5">
+          <Link href="/rules" className="hover:text-paper">
+            Community rules
+          </Link>
           <Link href="/privacy" className="hover:text-paper">
             Privacy
           </Link>

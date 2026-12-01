@@ -10,6 +10,7 @@ import { countReviews } from "@/features/reviews/queries";
 import { followState, followingCount } from "@/features/follows/queries";
 import { ProfileActivity } from "@/features/community/components/profile-activity";
 import { SiteNav } from "@/components/site-nav";
+import { AccountStatus } from "@/features/moderation/components/account-status";
 
 export const metadata: Metadata = { title: "Your profile" };
 
@@ -33,6 +34,7 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
             Your password has been changed.
           </p>
         )}
+        <AccountStatus userId={userId} />
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
           <Avatar name={profile.display_name} url={profile.avatar_url} size={96} />
           <div className="min-w-0 flex-1">

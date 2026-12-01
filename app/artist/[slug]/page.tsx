@@ -15,6 +15,7 @@ import { getViewer } from "@/lib/supabase/server";
 import { followState } from "@/features/follows/queries";
 import { ToggleButton } from "@/features/community/components/toggle-button";
 import { ShareButton } from "@/features/community/components/share-button";
+import { countView } from "@/features/analytics/views";
 import { plural } from "@/lib/text";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,6 +32,7 @@ export default async function ArtistPage({ params }: Props) {
   const data = await getArtistPage((await params).slug);
   if (!data) notFound();
   const { artist, releases, tracks, features, featuredOn, mainArtists } = data;
+  await countView("artist", artist.id);
   const self = new Map([[artist.id, { id: artist.id, slug: artist.slug, name: artist.name }]]);
   const { userId, profile } = await getViewer();
   const follow = await followState({ artistId: artist.id }, profile ? userId : null);
