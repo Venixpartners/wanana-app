@@ -19,7 +19,12 @@ function Tile({ label, value, href, note }: { label: string; value: number | str
 
 export default async function AdminHome() {
   const { supabase } = await requireAdmin();
-  const { data } = await supabase.rpc("analytics_overview", { p_days: 7 });
+  const [{ data }, { count: claims }, { count: enquiries }, { count: disputes }] = await Promise.all([
+    supabase.rpc("analytics_overview", { p_days: 7 }),
+    supabase.from("artist_claims").select("id", { count: "exact", head: true }).eq("status", "pending"),
+    supabase.from("enquiries").select("id", { count: "exact", head: true }).eq("status", "new"),
+    supabase.from("enquiries").select("id", { count: "exact", head: true }).eq("status", "new").eq("kind", "dispute"),
+  ]);
   const o = (data ?? {}) as Partial<Overview>;
   const n = (v: number | undefined) => (v ?? 0).toLocaleString("en-GB");
 
@@ -31,6 +36,8 @@ export default async function AdminHome() {
         <Tile label="New fans this week" value={n(o.new_fans)} href="/admin/users" note={`${n(o.fans)} fans in total, ${n(o.waitlist)} on the waitlist`} />
         <Tile label="Scores this week" value={n(o.scores)} href="/admin/analytics" />
         <Tile label="Songs with 10 or more scores" value={n(o.songs_fair)} href="/admin/analytics" note={`of ${n(o.songs_published)} published songs`} />
+        <Tile label="Artist claims waiting" value={n(claims ?? 0)} href="/admin/claims" note="Check each one outside Wanana first" />
+        <Tile label="New enquiries" value={n(enquiries ?? 0)} href="/admin/enquiries" note={disputes ? `${disputes} questioning a score or chart` : "From artists, industry and fans"} />
         <Tile label="Catalogue" value="Add music" href="/admin/catalogue" note="Artists, releases and songs" />
       </div>
     </AdminShell>

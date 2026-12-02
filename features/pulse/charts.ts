@@ -41,6 +41,28 @@ export function pulseWord(pulse: number | null) {
 /** Fewer than this many ratings and the pulse is shown as early. */
 export const SETTLED_AT = 10;
 
+/** From this many scores the sample is strong. Matches music.confidence in the database. */
+export const STRONG_AT = 30;
+
+export type Confidence = "low" | "fair" | "strong";
+
+/** How sure we can be about a score, from the number of fans who gave one. */
+export function confidence(n: number): Confidence {
+  return n >= STRONG_AT ? "strong" : n >= SETTLED_AT ? "fair" : "low";
+}
+
+export const CONFIDENCE_TEXT: Record<Confidence, string> = {
+  low: "Low confidence",
+  fair: "Fair confidence",
+  strong: "Strong confidence",
+};
+
+export const CONFIDENCE_HELP: Record<Confidence, string> = {
+  low: `Fewer than ${SETTLED_AT} fan scores. An early read that will move.`,
+  fair: `${SETTLED_AT} to ${STRONG_AT - 1} fan scores. A fair sample.`,
+  strong: `${STRONG_AT} or more fan scores. A strong sample.`,
+};
+
 /** Africa versus diaspora gap, described the way a fan would say it. */
 export function splitText(home: number | null, diaspora: number | null) {
   if (home === null || diaspora === null) return null;

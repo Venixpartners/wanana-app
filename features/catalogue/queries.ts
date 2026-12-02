@@ -12,6 +12,7 @@ export type Artist = {
   links: Record<string, string>;
   external_ids: Record<string, string>;
   is_published: boolean;
+  verified_at?: string | null;
 };
 export type Release = {
   id: string;
@@ -41,7 +42,7 @@ export type Track = {
 };
 export type ArtistRef = Pick<Artist, "id" | "slug" | "name">;
 
-const ARTIST = "id, slug, name, country_code, genres, summary, image_url, links, external_ids, is_published";
+const ARTIST = "id, slug, name, country_code, genres, summary, image_url, links, external_ids, is_published, verified_at";
 const RELEASE = "id, slug, title, artist_id, kind, release_date, label, upc, cover_url, links, is_published";
 const TRACK = "id, slug, title, artist_id, release_id, track_number, isrc, duration_seconds, release_date, links, is_published";
 

@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { CONFIDENCE_TEXT, confidence } from "@/features/pulse/charts";
 import { ImageResponse } from "next/og";
 
 // Share cards: Wanana's own artwork, scores and words only. No real cover art, no audio.
@@ -189,7 +190,7 @@ export async function renderBadge(d: BadgeData) {
           <span style={{ fontFamily: "Sora", fontSize: d.name.length > 26 ? 46 : 58, lineHeight: 1.1, color: C.paper }}>{clip(d.name, 44)}</span>
           {d.sub && <span style={{ fontSize: 28, color: C.mist, marginTop: 8 }}>{clip(d.sub, 50)}</span>}
           <span style={{ fontSize: 26, color: C.mist, marginTop: 18 }}>
-            {d.average !== null ? `${d.average.toFixed(1)} out of 10 from ${d.ratings.toLocaleString("en-GB")} fan ${d.ratings === 1 ? "score" : "scores"}` : "Be the first to score it"}
+            {d.average !== null ? `${d.average.toFixed(1)} out of 10 from ${d.ratings.toLocaleString("en-GB")} fan ${d.ratings === 1 ? "score" : "scores"}, ${CONFIDENCE_TEXT[confidence(d.ratings)].toLowerCase()}` : "Be the first to score it"}
           </span>
         </div>
         <div style={{ display: "flex", gap: 32 }}>

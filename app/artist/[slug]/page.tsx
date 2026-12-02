@@ -17,6 +17,7 @@ import { ToggleButton } from "@/features/community/components/toggle-button";
 import { ShareButton } from "@/features/community/components/share-button";
 import { countView } from "@/features/analytics/views";
 import { plural } from "@/lib/text";
+import { teamState } from "@/features/artist-team/queries";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,7 +36,8 @@ export default async function ArtistPage({ params }: Props) {
   await countView("artist", artist.id);
   const self = new Map([[artist.id, { id: artist.id, slug: artist.slug, name: artist.name }]]);
   const { userId, profile } = await getViewer();
-  const follow = await followState({ artistId: artist.id }, profile ? userId : null);
+  const [follow, team] = await Promise.all([followState({ artistId: artist.id }, profile ? userId : null), teamState(artist.id, profile ? userId : null)]);
+  const staff = profile?.role === "admin" || profile?.role === "analyst";
   const path = `/artist/${artist.slug}`;
   const facts = [artist.country_code ? countryName(artist.country_code) : null, artist.genres.join(", ") || null].filter(Boolean).join(". ");
 
@@ -46,7 +48,15 @@ export default async function ArtistPage({ params }: Props) {
           <CoverArt variant={artVariant(artist.slug)} className="size-36 shrink-0 rounded-full sm:size-44" />
           <div className="min-w-0">
             <p className="text-sm text-mist">Artist{artist.is_published ? "" : ", draft"}</p>
-            <h1 className="mt-1 break-words font-display text-4xl font-semibold tracking-tight sm:text-5xl">{artist.name}</h1>
+            <h1 className="mt-1 break-words font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+              {artist.name}
+              {artist.verified_at && (
+                <span title="This profile is managed by the artist's team" className="ml-3 inline-flex translate-y-[-0.35em] items-center gap-1 rounded-full border border-emerald/60 px-2.5 py-0.5 align-middle font-sans text-xs font-normal tracking-normal text-emerald">
+                  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  Claimed
+                </span>
+              )}
+            </h1>
             {facts && <p className="mt-3 text-mist">{facts}</p>}
             <div className="mt-4 flex flex-wrap items-center gap-3">
               {profile ? (
@@ -57,6 +67,15 @@ export default async function ArtistPage({ params }: Props) {
               <Link href={`${path}/kit`} className="text-sm text-mist underline underline-offset-4 hover:text-paper">
                 Fan kit for the artist&apos;s team
               </Link>
+              {team.member || staff ? (
+                <Link href={`${path}/dashboard`} className="text-sm text-emerald underline underline-offset-4">
+                  Artist dashboard
+                </Link>
+              ) : artist.is_published ? (
+                <Link href={`${path}/claim`} className="text-sm text-mist underline underline-offset-4 hover:text-paper">
+                  {team.claim?.status === "pending" ? "Claim in review" : "Are you this artist or their team? Claim this profile"}
+                </Link>
+              ) : null}
             </div>
           </div>
         </header>

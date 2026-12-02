@@ -1,5 +1,5 @@
 // Before launch, the public sees only these pages.
-const PUBLIC_PATHS = new Set(["/", "/privacy", "/rules"]);
+const PUBLIC_PATHS = new Set(["/", "/privacy", "/rules", "/method", "/contact"]);
 
 // The team can sign in before launch. Sign up stays closed, so the public can't create accounts yet.
 const TEAM_PATHS = new Set(["/signin", "/forgot-password", "/reset-password", "/auth/callback", "/auth/signout", "/onboarding", "/me", "/settings/profile", "/notifications"]);

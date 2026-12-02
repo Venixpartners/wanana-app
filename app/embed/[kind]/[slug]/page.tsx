@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isKitKind, scoreFor } from "@/features/share/badge-data";
 import { site } from "@/lib/site";
+import { CONFIDENCE_TEXT, confidence } from "@/features/pulse/charts";
 import { plural } from "@/lib/text";
 
 export const metadata: Metadata = { title: "Fan Pulse", robots: { index: false, follow: false } };
@@ -42,7 +43,7 @@ export default async function Embed({ params }: Props) {
               {s.name}
             </a>
             {s.sub && <p className="truncate text-sm text-mist">{s.sub}</p>}
-            <p className="mt-1 text-xs text-mist">{s.average !== null ? `${s.average.toFixed(1)} out of 10 from ${plural(s.ratings, "fan score")}` : "No fan scores yet"}</p>
+            <p className="mt-1 text-xs text-mist">{s.average !== null ? `${s.average.toFixed(1)} out of 10 from ${plural(s.ratings, "fan score")}, ${CONFIDENCE_TEXT[confidence(s.ratings)].toLowerCase()}` : "No fan scores yet"}</p>
           </div>
         </div>
         <div className="mt-3 flex gap-4">

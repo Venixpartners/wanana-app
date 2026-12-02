@@ -5,6 +5,7 @@ import { artVariant } from "@/features/catalogue/slug";
 import { plural } from "@/lib/text";
 import { movement, movementText } from "../charts";
 import type { ChartEntry } from "../queries";
+import { ConfidenceTag } from "./confidence-tag";
 
 function Move({ position, last }: { position: number; last: number | null }) {
   const m = movement(position, last);
@@ -45,6 +46,7 @@ export function ChartTable({ entries, compact = false }: { entries: ChartEntry[]
           <div className="shrink-0 text-right">
             <p className="font-display text-lg font-semibold tabular-nums">{e.pulse}</p>
             <p className="text-xs text-mist">{compact ? "Pulse" : plural(e.ratings, "score")}</p>
+            {!compact && <ConfidenceTag n={e.ratings} compact />}
           </div>
         </li>
       ))}

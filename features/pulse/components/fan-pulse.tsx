@@ -1,6 +1,7 @@
 import { plural } from "@/lib/text";
 import { SETTLED_AT, pulseWord, splitText } from "../charts";
 import type { Pulse, PulseRow } from "../queries";
+import { ConfidenceTag } from "./confidence-tag";
 
 function Side({ label, row }: { label: string; row: PulseRow | null }) {
   return (
@@ -12,7 +13,12 @@ function Side({ label, row }: { label: string; row: PulseRow | null }) {
       <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-line" aria-hidden="true">
         {row && <div className={`h-full rounded-full ${label === "Africa" ? "bg-emerald-bright" : "bg-orange"}`} style={{ width: `${row.pulse}%` }} />}
       </div>
-      {row && <p className="mt-1 text-xs text-mist">{plural(row.ratings, "fan")}</p>}
+      {row && (
+        <p className="mt-1 flex items-center gap-3 text-xs text-mist">
+          {plural(row.ratings, "fan")}
+          <ConfidenceTag n={row.ratings} compact />
+        </p>
+      )}
     </div>
   );
 }
@@ -41,6 +47,9 @@ export function FanPulse({ pulse, what }: { pulse: Pulse; what: string }) {
       <p className="mt-2 text-sm text-mist">
         Fans average {all.average.toFixed(1)} out of 10 from {plural(all.ratings, "score")}.
         {all.ratings < SETTLED_AT && " Early days, so this will move as more fans weigh in."}
+      </p>
+      <p className="mt-2">
+        <ConfidenceTag n={all.ratings} />
       </p>
 
       <div className="mt-5 grid gap-4">

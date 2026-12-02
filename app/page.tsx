@@ -5,14 +5,23 @@ import { CountrySelect } from "@/components/country-select";
 import { PulseCard } from "@/components/landing/pulse-card";
 import { ChartPreview } from "@/components/landing/chart-preview";
 import { AskPreview } from "@/components/landing/ask-preview";
+import Link from "next/link";
 import { site } from "@/lib/site";
+import { EnquiryForm } from "@/features/enquiries/components/enquiry-form";
 
 const GENRES = ["Afrobeats", "Amapiano", "Afro fusion", "Alté", "Street pop", "Highlife", "Fuji", "Afro gospel", "Gqom", "Bongo flava", "Afro R&B"];
 
 const AUDIENCES = [
-  { name: "Fans", body: "Rate every release, argue it out in the threads and build a record of your taste that other fans can see." },
-  { name: "Artists", body: "See how fans really feel about your music, in Africa and across the diaspora, not just how many times it was played." },
-  { name: "Industry", body: "Labels, managers, journalists, promoters and brands get the signal behind the streams, city by city." },
+  { name: "Fans", body: "Rate every release, argue it out in the threads and build a record of your taste that other fans can see.", cta: "Join the waitlist", href: "#join" },
+  { name: "Artists", body: "Claim your profile for free and see how fans really feel about your music, in Africa and across the diaspora, not just how many times it was played.", cta: "Get artist access", href: "/contact?kind=artist" },
+  { name: "Industry", body: "Labels, managers, journalists, promoters and brands get the signal behind the streams, country by country.", cta: "Talk to us", href: "#talk" },
+];
+
+const STEPS = [
+  { n: "1", title: "Fans score", body: "Signed in fans score songs, releases and artists out of 10. One score each, which they can change later." },
+  { n: "2", title: "Fan Pulse adds it up", body: "Scores become a Fan Pulse out of 100, shown overall and for Africa and the diaspora, with how many fans it's based on." },
+  { n: "3", title: "Charts rank it", body: "Wanana Charts rank songs on Fan Pulse plus recent activity. They update live and are saved every Monday." },
+  { n: "4", title: "People check it", body: "Suspicious bursts of scores are flagged every 30 minutes and checked by a person. Nobody can pay to move a score." },
 ];
 
 export default function Home() {
@@ -64,6 +73,27 @@ export default function Home() {
           </div>
         </section>
 
+        {/* How it works */}
+        <section className="border-t border-line">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 md:py-20">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">How Wanana works</h2>
+              <Link href="/method" className="text-mist underline underline-offset-4 hover:text-paper">
+                The full method, with the formulas
+              </Link>
+            </div>
+            <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {STEPS.map((s) => (
+                <li key={s.n}>
+                  <span className="font-display text-sm text-gold">{s.n}</span>
+                  <h3 className="mt-2 font-display text-xl font-semibold">{s.title}</h3>
+                  <p className="mt-2 leading-relaxed text-mist">{s.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {/* Who it's for */}
         <section className="border-t border-line">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-6 md:grid-cols-3 md:py-20">
@@ -71,6 +101,9 @@ export default function Home() {
               <div key={a.name}>
                 <h3 className="font-display text-xl font-semibold">{a.name}</h3>
                 <p className="mt-3 leading-relaxed text-mist">{a.body}</p>
+                <a href={a.href} className="mt-4 inline-block font-semibold text-emerald underline underline-offset-4 hover:text-emerald-bright">
+                  {a.cta}
+                </a>
               </div>
             ))}
           </div>
@@ -87,6 +120,28 @@ export default function Home() {
             </div>
             <div className="rounded-3xl border border-line bg-midnight p-5 sm:p-8">
               <WaitlistForm countrySelect={<CountrySelect name="country" id="country" />} />
+            </div>
+          </div>
+        </section>
+
+        {/* Artists and industry */}
+        <section id="talk" className="scroll-mt-6 border-t border-line">
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-6 md:grid-cols-[1fr_1.1fr] md:py-24">
+            <div>
+              <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Artists and industry</h2>
+              <p className="mt-4 max-w-md text-lg leading-relaxed text-mist">
+                Artist teams, labels, media, brands and promoters: tell us who you are and what you need. We reply by email.
+              </p>
+              <p className="mt-4 max-w-md text-mist">
+                Think a score or chart is wrong?{" "}
+                <Link href="/contact?kind=dispute" className="underline underline-offset-4 hover:text-paper">
+                  Question it here
+                </Link>
+                .
+              </p>
+            </div>
+            <div className="rounded-3xl border border-line bg-ink p-5 sm:p-8">
+              <EnquiryForm compact kinds={["artist", "manager", "label", "media", "brand", "promoter", "other"]} countrySelect={<CountrySelect name="country" id="enquiry-country" />} />
             </div>
           </div>
         </section>
