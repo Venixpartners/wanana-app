@@ -36,5 +36,5 @@ async function markActive(request: NextRequest, response: NextResponse, supabase
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|icon.svg|apple-icon|favicon.ico|robots.txt|sitemap.xml).*)"],
+  matcher: ["/((?!_next/static|_next/image|icon.svg|apple-icon|opengraph-image|favicon.ico|robots.txt|sitemap.xml).*)"],
 };

@@ -6,10 +6,10 @@ function SplitBar({ label, score, tone }: { label: string; score: number; tone: 
     <div>
       <div className="flex items-baseline justify-between text-sm">
         <span className="text-mist">{label}</span>
-        <span className="font-display font-semibold tabular-nums">{score.toFixed(1)}</span>
+        <span className="font-display font-semibold tabular-nums">{score}</span>
       </div>
       <div className="mt-1.5 h-1.5 rounded-full bg-line">
-        <div className={`h-full rounded-full ${tone}`} style={{ width: `${score * 10}%` }} />
+        <div className={`h-full rounded-full ${tone}`} style={{ width: `${score}%` }} />
       </div>
     </div>
   );
@@ -33,19 +33,19 @@ export function PulseCard() {
         <div>
           <p className="text-sm text-mist">Fan Pulse</p>
           <p className="font-display text-5xl font-semibold leading-none tabular-nums">
-            8.6<span className="ml-1 text-lg text-mist">/10</span>
+            86<span className="ml-1 text-lg text-mist">/100</span>
           </p>
         </div>
         <p className="text-right text-sm text-mist">
-          2,418 ratings
+          2,418 fan scores
           <br />
-          this week
+          Strong confidence
         </p>
       </div>
 
       <div className="mt-5 grid gap-3">
-        <SplitBar label="Africa" score={8.9} tone="bg-emerald-bright" />
-        <SplitBar label="Diaspora" score={8.1} tone="bg-gold" />
+        <SplitBar label="Africa" score={89} tone="bg-emerald-bright" />
+        <SplitBar label="Diaspora" score={81} tone="bg-gold" />
       </div>
 
       <figcaption className="mt-5 text-xs text-mist/80">Sample data. Song and artist are made up.</figcaption>

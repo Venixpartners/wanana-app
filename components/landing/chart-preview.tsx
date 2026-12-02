@@ -1,11 +1,11 @@
 import { CoverArt } from "./cover-art";
 
 const ROWS = [
-  { title: "Danfo Dreams", artist: "Kemi Sol", score: 8.6, move: "Up 2" },
-  { title: "Owambe Season", artist: "Tunde Wave", score: 8.4, move: "New" },
-  { title: "Gidi Nights", artist: "Amara Lux", score: 8.3, move: "Down 1" },
-  { title: "Harmattan Love", artist: "Ife and the Bridge", score: 8.1, move: "Up 5" },
-  { title: "Lagos Rain", artist: "Sola Ray", score: 7.9, move: "Down 2" },
+  { title: "Danfo Dreams", artist: "Kemi Sol", score: 86, move: "Up 2" },
+  { title: "Owambe Season", artist: "Tunde Wave", score: 84, move: "New" },
+  { title: "Gidi Nights", artist: "Amara Lux", score: 83, move: "Down 1" },
+  { title: "Harmattan Love", artist: "Ife and the Bridge", score: 81, move: "Up 5" },
+  { title: "Lagos Rain", artist: "Sola Ray", score: 79, move: "Down 2" },
 ];
 
 const moveTone = (m: string) => (m.startsWith("Up") ? "text-emerald-bright" : m === "New" ? "text-orange" : "text-mist");
@@ -27,7 +27,7 @@ export function ChartPreview() {
               <p className="truncate text-sm text-mist">{r.artist}</p>
             </div>
             <div className="text-right">
-              <p className="font-display font-semibold tabular-nums">{r.score.toFixed(1)}</p>
+              <p className="font-display font-semibold tabular-nums">{r.score}</p>
               <p className={`text-xs ${moveTone(r.move)}`}>{r.move}</p>
             </div>
           </li>

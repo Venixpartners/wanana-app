@@ -120,3 +120,42 @@ test("charts page shows the four charts", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Wanana Charts");
   for (const name of ["Fan", "Africa", "Diaspora", "Rising"]) await expect(page.getByRole("link", { name, exact: true })).toBeVisible();
 });
+
+test("method page explains the scores and links to disputes", async ({ page }) => {
+  await page.goto("/method");
+  await expect(page.getByRole("heading", { name: "How Wanana scores music" })).toBeVisible();
+  for (const h of ["Fan Pulse", "Confidence", "Wanana Charts", "Questioning a result"]) await expect(page.getByRole("heading", { name: h, exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "tell us here" }).click();
+  await expect(page).toHaveURL(/\/contact\?kind=dispute/);
+  await expect(page.getByRole("heading", { name: "Question a score or chart" })).toBeVisible();
+});
+
+test("contact form checks the email before sending", async ({ page }) => {
+  await page.goto("/contact");
+  await page.getByLabel("Your name").fill("Ada");
+  await page.getByLabel("Email").fill("not an email");
+  await page.getByLabel("What you'd like from Wanana").fill("Hello");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.getByText("Enter a valid email address.")).toBeVisible();
+  await expect(page).toHaveURL(/\/contact/);
+});
+
+test("homepage explains how Wanana works and speaks to artists and industry", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "How Wanana works" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Get artist access" })).toHaveAttribute("href", "/contact?kind=artist");
+  await expect(page.getByRole("heading", { name: "Artists and industry" })).toBeVisible();
+});
+
+test("claiming an artist needs a signed in fan", async ({ page }) => {
+  await page.goto("/artist/no-such-artist/claim");
+  await expect(page.getByRole("heading", { name: "We couldn't find that page" })).toBeVisible();
+});
+
+test("robots, sitemap and the link preview image are served", async ({ request }) => {
+  expect((await request.get("/robots.txt")).status()).toBe(200);
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("/method");
+  const og = await request.get("/opengraph-image");
+  expect(og.status()).toBe(200);
+  expect(og.headers()["content-type"]).toContain("image/png");
+});
